@@ -1,0 +1,281 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Google Fonts ─────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* ─── Design Tokens ─────────────────────────────────────────────────── */
+:root {
+  --nj-primary: #20120c;
+  --nj-gold: #b5834a;
+  --nj-gold-light: #f5ead8;
+  --nj-surface: #fffaf5;
+  --nj-border: #ecdcc8;
+  --nj-wa: #25D366;
+
+  /* safe-area helpers (PWA / iPhone notch) */
+  --sai-top: env(safe-area-inset-top, 0px);
+  --sai-bottom: env(safe-area-inset-bottom, 0px);
+
+  color-scheme: light;
+  font-family: "Manrope", sans-serif;
+  background: linear-gradient(160deg, #fbf7f2 0%, #f4ece3 100%);
+}
+
+/* ─── Reset / Base ──────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--nj-primary);
+  background: transparent;
+  /* Mobile app frame — centred column, max 480 px */
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+  min-height: 100dvh;
+  overflow-x: clip;
+  position: relative;
+}
+
+img {
+  display: block;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(181, 131, 74, 0.18);
+}
+
+/* ─── Typography ────────────────────────────────────────────────────── */
+.font-display {
+  font-family: "Cormorant Garamond", serif;
+  letter-spacing: -0.01em;
+}
+
+/* ─── Scrollbar hide ────────────────────────────────────────────────── */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ─── App shell ─────────────────────────────────────────────────────── */
+.app-shell {
+  position: relative;
+  overflow-x: clip;
+  /* pad top for header bar, bottom for nav bar */
+  padding-top: 60px;
+  padding-bottom: calc(68px + var(--sai-bottom));
+}
+
+/* ─── Bottom Navigation Bar ─────────────────────────────────────────── */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  z-index: 50;
+  background: rgba(255, 250, 245, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--nj-border);
+  padding-bottom: var(--sai-bottom);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: calc(68px + var(--sai-bottom));
+}
+
+.bottom-nav-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 8px 4px;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: #a8998a;
+  transition: color 0.2s ease, transform 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+}
+
+.bottom-nav-tab:active {
+  transform: scale(0.92);
+}
+
+.bottom-nav-tab.active {
+  color: var(--nj-primary);
+}
+
+.bottom-nav-tab.active .nav-icon {
+  color: var(--nj-gold);
+}
+
+.bottom-nav-tab .nav-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.nav-badge {
+  position: absolute;
+  top: 4px;
+  right: calc(50% - 18px);
+  background: #ef4444;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* ─── Top App Bar ───────────────────────────────────────────────────── */
+.top-app-bar {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  z-index: 40;
+  height: 60px;
+  background: rgba(255, 250, 245, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--nj-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  padding-top: var(--sai-top);
+}
+
+/* ─── Bottom-sheet modal ────────────────────────────────────────────── */
+.bottom-sheet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(32, 18, 12, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.bottom-sheet {
+  width: 100%;
+  max-width: 480px;
+  background: var(--nj-surface);
+  border-radius: 28px 28px 0 0;
+  padding: 12px 20px 24px;
+  padding-bottom: calc(24px + var(--sai-bottom));
+  max-height: 92dvh;
+  overflow-y: auto;
+  animation: sheet-up 0.32s cubic-bezier(0.32, 1, 0.27, 1) both;
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.drag-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 99px;
+  background: #d6c8b8;
+  margin: 0 auto 20px;
+}
+
+/* ─── Section card ──────────────────────────────────────────────────── */
+.section-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--nj-border);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(73, 42, 20, 0.06);
+}
+
+/* ─── Hero banner ───────────────────────────────────────────────────── */
+.hero-banner {
+  background: linear-gradient(145deg, #23150f 0%, #5f3922 55%, #b27a49 100%);
+  border-radius: 20px;
+  color: #fff;
+}
+
+/* ─── Product grid card ─────────────────────────────────────────────── */
+.product-card {
+  background: #fff;
+  border: 1px solid var(--nj-border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(73, 42, 20, 0.07);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.product-card:active {
+  transform: scale(0.97);
+  box-shadow: 0 2px 12px rgba(73, 42, 20, 0.1);
+}
+
+/* ─── Shimmer skeleton ──────────────────────────────────────────────── */
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #ede4d8 25%, #f5ede3 50%, #ede4d8 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 18px;
+}
